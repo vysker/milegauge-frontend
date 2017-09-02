@@ -1,14 +1,24 @@
+import { DebugElement } from '@angular/core';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
 import { TripNewComponent } from './trip-new.component';
+import { Trip } from '../shared/models/trip';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AddressFieldComponent } from '../shared/address-field/address-field.component';
+import { TripTypeFieldComponent } from '../shared/trip-type-field/trip-type-field.component';
 
 describe('TripNewComponent', () => {
   let component: TripNewComponent;
   let fixture: ComponentFixture<TripNewComponent>;
+  let de: DebugElement;
+  let el;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ TripNewComponent ]
+      imports: [ FormsModule ],
+      declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent ]
     })
     .compileComponents();
   }));
@@ -17,9 +27,39 @@ describe('TripNewComponent', () => {
     fixture = TestBed.createComponent(TripNewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+
+    de = fixture.debugElement.query(By.css('#trip-date'));
+    el = de.nativeElement;
   });
 
-  it('should be created', () => {
-    expect(component).toBeTruthy();
+  it('date input field should bind to trip.date', () => {
+    fixture.detectChanges();
+
+    fixture.whenStable().then(() => {
+      const tripDate = fixture.componentInstance.trip.date.toLocaleDateString();
+      const tripInputDate = new Date(el.value).toLocaleDateString();
+      expect(tripInputDate).toBe(tripDate);
+    });
+  });
+
+  it('trip.date should be today\'s date', () => {
+    fixture.detectChanges();
+
+    fixture.whenStable().then(() => {
+      const tripDate = fixture.componentInstance.trip.date.toLocaleDateString();
+      expect(tripDate).toBe(new Date().toLocaleDateString());
+    });
+  });
+
+  it('trip.mileage should be latest mileage', () => {
+    // TODO
+  });
+
+  it('trip.from should be current location', () => {
+    // TODO
+  });
+
+  it('trip.to should be "work" if trip.from is "home" and vice versa', () => {
+    // TODO
   });
 });

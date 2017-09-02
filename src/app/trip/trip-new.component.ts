@@ -9,7 +9,7 @@ import { AddressFieldComponent } from '../shared/address-field/address-field.com
   styleUrls: ['./trip-new.component.css']
 })
 export class TripNewComponent implements OnInit {
-  private trip: Trip = new Trip();
+  trip: Trip = new Trip();
 
   constructor() { }
 

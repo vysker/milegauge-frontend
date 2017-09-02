@@ -1,4 +1,4 @@
 export enum TripType {
-  PRIVATE,
-  BUSINESS
+  Business,
+  Private
 }

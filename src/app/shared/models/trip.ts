@@ -18,7 +18,7 @@ export class Trip {
     this.to = new Address();
     this.distance = 0;
     this.detour = 0;
-    this.type = TripType.BUSINESS;
+    this.type = TripType.Business;
     this.finished = false;
   }
 }

@@ -15,7 +15,7 @@ export class TripTypeFieldComponent implements OnInit {
 
   ngOnInit() {
     if (!this.tripType) {
-      this.tripType = TripType.BUSINESS;
+      this.tripType = TripType.Business;
     }
   }
 
