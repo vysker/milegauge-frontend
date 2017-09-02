@@ -1,1 +1,119 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Open Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+a, ul, ol, li, p, label, input, textarea, button {
+  font-size: 0.8rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 1rem;
+}
+
+body {
+  background-color: #f9f9f9;
+}
+
+label {
+  display: block;
+  margin: 0 0 0.6rem 0;
+}
+
+input {
+  width: 100%;
+  height: 2rem;
+  padding: 0 0.5rem;
+  /* border: 1px solid #c5c5c5; */
+  border: 1px solid #B83B5E;
+}
+
+button {
+  cursor: pointer;
+}
+
+main.content {
+  margin: 1rem;
+}
+
+.topbar {
+  height: 2rem;
+  padding: 0 1rem;
+  line-height: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  background: #F08A5D;
+}
+
+h1.title {
+  margin: 0 0 2rem 0;
+  /* text-align: center; */
+  font-weight: bolder;
+  text-transform: uppercase;
+  color: #B83B5E;
+  border-bottom: 5px solid #B83B5E;
+}
+
+.form-group:after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.form-row {
+  margin: 2rem 0;
+}
+
+.form-column {
+  float: left;
+}
+
+.form-column.ph {
+  padding: 0 1rem;
+}
+.form-column.ph:first-child {
+  padding-left: 0;
+}
+.form-column.ph:last-child {
+  padding-right: 0;
+}
+
+.w33 {
+  width: 33.3%;
+}
+.w50 {
+  width: 50%;
+}
+
+input.inline {
+  border-right: 0;
+}
+input.inline:last-of-type {
+  border: 1px solid #B83B5E;
+}
+
+button.switch {
+  background: #CA5475;
+  height: 2rem;
+  padding: 0 2rem;
+  border: 0;
+  color: #fff;
+}
+button.switch.active {
+  background: #B83B5E;
+}
+
+button.primary {
+  width: 100%;
+  height: 3rem;
+  padding: 0 2rem;
+  border: 0;
+  background: #6A2C70;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
