@@ -26,6 +26,6 @@
 </div>
 
 <div class="form-row">
-  <button class="primary trip start" *ngIf="!trip.finished" (click)="start()">Start</button>
-  <button class="primary trip stop" *ngIf="trip.finished" (click)="stop()">Stop</button>
+  <button class="primary trip start" *ngIf="!trip.inProgress" (click)="start()">Start</button>
+  <button class="primary trip stop" *ngIf="trip.inProgress" (click)="stop()">Stop</button>
 </div>

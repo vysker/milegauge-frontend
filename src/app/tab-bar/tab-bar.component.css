@@ -1,0 +1,22 @@
+:host {
+  position: fixed;
+  display: block;
+  bottom: 0;
+  width: 100%;
+  height: 3rem;
+  background: #f08a5d;
+}
+
+.tab {
+  float: left;
+  width: 50%;
+  height: 100%;
+  border: 0;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #f08a5d;
+  color: #fff;
+}
+.tab.active {
+  background: #f37a44;
+}

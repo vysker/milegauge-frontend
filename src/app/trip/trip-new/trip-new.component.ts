@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Trip } from '../shared/models/trip';
-import { TripTypeFieldComponent } from '../shared/trip-type-field/trip-type-field.component';
-import { AddressFieldComponent } from '../shared/address-field/address-field.component';
-import { Address } from '../shared/models/address';
-import { AddressService } from '../shared/address.service';
+import { Trip } from '../../shared/models/trip';
+import { TripTypeFieldComponent } from '../../shared/trip-type-field/trip-type-field.component';
+import { AddressFieldComponent } from '../../shared/address-field/address-field.component';
+import { Address } from '../../shared/models/address';
+import { AddressService } from '../../shared/address.service';
+import { TripService } from '../../shared/trip.service';
 
 @Component({
   selector: 'mg-trip-new',
@@ -14,7 +15,9 @@ export class TripNewComponent implements OnInit {
   trip: Trip = new Trip();
   addresses: Address[] = [];
 
-  constructor(private addressService: AddressService) { }
+  constructor(
+    private tripService: TripService,
+    private addressService: AddressService) { }
 
   ngOnInit() {
     this.addressService.index()
@@ -36,13 +39,14 @@ export class TripNewComponent implements OnInit {
   }
 
   start() {
-    this.trip.finished = true;
-    console.log('started', this.trip);
+    this.trip.inProgress = true;
+    this.tripService.create(this.trip);
   }
 
   stop() {
-    this.trip.finished = false;
-    console.log('stopped', this.trip);
+    this.trip.inProgress = false;
+    this.trip.finished = true;
+    this.tripService.update(this.trip);
   }
 
   setTripDate(event) {
