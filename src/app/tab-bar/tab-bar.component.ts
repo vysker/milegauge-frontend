@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'mg-tab-bar',
@@ -8,20 +8,29 @@ import { Router } from '@angular/router';
 })
 export class TabBarComponent implements OnInit {
   ETab = ETab;
-  activeTab: ETab = ETab.TripNew;
+  activeTab = 'trip/new';
 
   constructor(
     private router: Router
   ) { }
 
   ngOnInit() {
+    this.router.events
+      .subscribe(event => this.handleRouteNavigation(event));
   }
 
-  select(tab: ETab) {
+  select(tab, navigate: boolean = true) {
     this.activeTab = tab;
 
-    const route = 'trip/' + ((tab === ETab.TripNew) ? 'new' : 'history');
-    this.router.navigate([route]);
+    if (navigate) {
+      this.router.navigate([tab]);
+    }
+  }
+
+  handleRouteNavigation(event) {
+    if (event instanceof NavigationEnd) {
+      this.select(event.urlAfterRedirects, false);
+    }
   }
 
 }

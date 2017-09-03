@@ -1,3 +1,24 @@
-<div class="trip" *ngFor="let trip of trips">
-  {{ trip.from }} - {{ trip.to }}
+<div class="trip clearfix" *ngFor="let trip of trips">
+  <table>
+    <tr class="from">
+      <td>Van</td>
+      <td>{{ trip.from.street }} {{ trip.from.number }}, {{ trip.from.city }}</td>
+    </tr>
+    <tr class="to">
+      <td>Naar</td>
+      <td>{{ trip.to.street }} {{ trip.to.number }}, {{ trip.to.city }}</td>
+    </tr>
+  </table>
+
+  <div class="meta">
+    <div>
+      <span>{{ trip.date | date: 'yyyy-MM-dd' }}</span>
+    </div>
+    <div>
+      <span>{{ trip.mileage }} &#10097; {{ trip.mileage + trip.distance + trip.detour }}</span>
+    </div>
+    <div>
+      <span>{{ TripType[trip.type] }}</span>
+    </div>
+  </div>
 </div>

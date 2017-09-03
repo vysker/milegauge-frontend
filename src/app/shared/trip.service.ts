@@ -1,15 +1,18 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs/Rx';
-import { Trip } from './models/trip';
+import { ReplaySubject } from 'rxjs/ReplaySubject';
 
+import { Trip } from './models/trip';
 import MOCK_TRIPS from './mock/mock-trips';
 
 @Injectable()
 export class TripService {
   private trips: Trip[] = [];
-  trips$: Subject<Trip[]> = new Subject<Trip[]>();
+  trips$: ReplaySubject<Trip[]> = new ReplaySubject<Trip[]>(1);
 
-  constructor() { }
+  constructor() {
+    this.init();
+  }
 
   init() {
     this.index();
