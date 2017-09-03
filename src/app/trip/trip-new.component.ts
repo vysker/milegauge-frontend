@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Trip } from '../shared/models/trip';
 import { TripTypeFieldComponent } from '../shared/trip-type-field/trip-type-field.component';
 import { AddressFieldComponent } from '../shared/address-field/address-field.component';
+import { Address } from '../shared/models/address';
+import { AddressService } from '../shared/address.service';
 
 @Component({
   selector: 'mg-trip-new',
@@ -10,10 +12,27 @@ import { AddressFieldComponent } from '../shared/address-field/address-field.com
 })
 export class TripNewComponent implements OnInit {
   trip: Trip = new Trip();
+  addresses: Address[] = [];
 
-  constructor() { }
+  constructor(private addressService: AddressService) { }
 
   ngOnInit() {
+    this.addressService.index()
+      .do((addresses) => this.addresses = addresses)
+      .do(() => this.init())
+      .first()
+      .subscribe()
+      .unsubscribe();
+  }
+
+  init() {
+    if (this.addresses && this.addresses.length > 0) {
+      this.trip.from = this.addresses[0];
+
+      if (this.addresses.length > 1) {
+        this.trip.to = this.addresses[1];
+      }
+    }
   }
 
   start() {

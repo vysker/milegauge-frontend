@@ -1,3 +1,11 @@
-<input type="text" class="street w33 inline" [(ngModel)]="address.street" placeholder="Straat"
-/><input type="text" class="number w33 inline" [(ngModel)]="address.number" placeholder="Huisnummer"
-/><input type="text" class="city w33 inline" [(ngModel)]="address.city" placeholder="Plaats" />
+<div class="form-group">
+  <input type="text" class="street w33 inline" [(ngModel)]="address.street" placeholder="Straat"
+  /><input type="text" class="number w33 inline" [(ngModel)]="address.number" placeholder="Huisnummer"
+  /><input type="text" class="city w33 inline" [(ngModel)]="address.city" placeholder="Plaats" />
+
+  <select *ngIf="addresses && addresses.length > 0" (change)="select($event.target.value)">
+    <option *ngFor="let address of addresses" [value]="address.id">
+      {{ address.street }} {{ address.number }}, {{ address.city }}
+    </option>
+  </select>
+</div>

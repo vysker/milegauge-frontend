@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AddressFieldComponent } from '../shared/address-field/address-field.component';
 import { TripTypeFieldComponent } from '../shared/trip-type-field/trip-type-field.component';
+import { AddressService } from '../shared/address.service';
 
 describe('TripNewComponent', () => {
   let component: TripNewComponent;
@@ -18,7 +19,8 @@ describe('TripNewComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       imports: [ FormsModule ],
-      declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent ]
+      declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent ],
+      providers: [ AddressService ]
     })
     .compileComponents();
   }));

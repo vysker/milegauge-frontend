@@ -12,12 +12,12 @@
 
 <div class="form-row from">
   <label for="trip-from">Vertrekpunt</label>
-  <mg-address-field id="trip-from" [(address)]="trip.from"></mg-address-field>
+  <mg-address-field id="trip-from" [(address)]="trip.from" [addresses]="addresses"></mg-address-field>
 </div>
 
 <div class="form-row to">
   <label for="trip-to">Bestemming</label>
-  <mg-address-field id="trip-to" [(address)]="trip.to"></mg-address-field>
+  <mg-address-field id="trip-to" [(address)]="trip.to" [addresses]="addresses"></mg-address-field>
 </div>
 
 <div class="form-row type">

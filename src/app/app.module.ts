@@ -8,6 +8,7 @@ import { TripNewComponent } from './trip/trip-new.component';
 import { AddressFieldComponent } from './shared/address-field/address-field.component';
 import { AppRoutingModule } from './app-routing.module';
 import { TripTypeFieldComponent } from './shared/trip-type-field/trip-type-field.component';
+import { AddressService } from './shared/address.service';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,7 @@ import { TripTypeFieldComponent } from './shared/trip-type-field/trip-type-field
     CommonModule,
     AppRoutingModule
   ],
-  providers: [],
+  providers: [AddressService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

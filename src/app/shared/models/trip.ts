@@ -3,11 +3,11 @@ import { TripType } from './trip-type';
 
 export class Trip {
   date: Date;
-  mileage: Number;
+  mileage: number;
   from: Address;
   to: Address;
-  distance: Number;
-  detour: Number;
+  distance: number;
+  detour: number;
   type: TripType;
   finished: boolean;
 

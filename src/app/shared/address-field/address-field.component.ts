@@ -9,10 +9,19 @@ import { Address } from '../models/address';
 })
 export class AddressFieldComponent implements OnInit {
   @Input() @Output() address: Address;
+  @Input() addresses: Address[];
 
   constructor() { }
 
   ngOnInit() {
+  }
+
+  select(addressId: Number) {
+    const selectedAddress = this.addresses.find(a => a.id === addressId);
+
+    if (selectedAddress) {
+      this.address = selectedAddress;
+    }
   }
 
 }
