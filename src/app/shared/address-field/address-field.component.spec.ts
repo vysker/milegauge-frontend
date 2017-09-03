@@ -54,13 +54,34 @@ describe('AddressFieldComponent', () => {
   //   expect(inputCity.value).toBe(component.addresses[0].city);
   // });
 
-  it('should copy selected address to input fields', () => {
+  it('select() should copy selected address to the "address" property', () => {
+    fixture.detectChanges();
+    component.select(component.addresses[1].id);
+    fixture.detectChanges();
+
+    fixture.whenStable().then(() => {
+      expect(component.address).toBe(component.addresses[1]);
+    });
+  });
+
+  it('select() should copy address to input fields', () => {
     fixture.detectChanges();
     component.select(component.addresses[1].id);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
       expect(inputStreet.value).toBe(component.addresses[1].street);
+    });
+  });
+
+  it('selecting a value from the dropdown should trigger select', () => {
+    fixture.detectChanges();
+    selectEl.value = component.addresses[1].id;
+    selectEl.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    fixture.whenStable().then(() => {
+      expect(component.address).toBe(component.addresses[1]);
     });
   });
 });

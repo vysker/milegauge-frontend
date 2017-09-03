@@ -16,7 +16,8 @@ export class AddressFieldComponent implements OnInit {
   ngOnInit() {
   }
 
-  select(addressId: Number) {
+  select(addressId: number) {
+    addressId = Number(addressId);
     const selectedAddress = this.addresses.find(a => a.id === addressId);
 
     if (selectedAddress) {
