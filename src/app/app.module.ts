@@ -13,6 +13,7 @@ import { TripService } from './shared/trip.service';
 import { TabBarComponent } from './tab-bar/tab-bar.component';
 import { TripHistoryComponent } from './trip/trip-history/trip-history.component';
 import { HttpClientModule } from '@angular/common/http';
+import { MockTripService } from './shared/mock/mock-trip.service';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,7 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule,
     AppRoutingModule
   ],
-  providers: [TripService, AddressService],
+  providers: [TripService, AddressService, MockTripService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

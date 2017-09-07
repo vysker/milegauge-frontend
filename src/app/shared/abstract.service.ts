@@ -16,24 +16,27 @@ export abstract class AbstractService<T extends Model> {
   items$: ReplaySubject<T[]> = new ReplaySubject<T[]>(1);
 
   constructor(
-    private http: HttpClient
+    protected http: HttpClient
   ) {
     this.setRequestOptions();
+  }
+
+  init() {
     this.index()
       .take(1).subscribe();
   }
 
-  index(): Observable<HttpResponse<T>> {
+  index(): Observable<HttpResponse<T[]>> {
     return this.http.get<T[]>(`${this.baseUrl}/${this.getPath()}`, this.requestOptions)
       .do(items => this.items = items)
-      .do(this.notify)
+      .do(() => this.notify())
       .catch(this.handleError);
   }
 
   create(model: T): Observable<HttpResponse<T>> {
     return this.http.post<T>(`${this.baseUrl}/${this.getPath()}`, model, this.requestOptions)
       .do(item => this.items.push(item))
-      .do(this.notify)
+      .do(() => this.notify())
       .catch(this.handleError);
   }
 
@@ -42,14 +45,14 @@ export abstract class AbstractService<T extends Model> {
 
     return this.http.patch<T>(`${this.baseUrl}/${this.getPath()}/${model.id}`, model, this.requestOptions)
       .do(item => this.updateItem(item))
-      .do(this.notify)
+      .do(() => this.notify())
       .catch(this.handleError);
   }
 
   delete(model: T): Observable<HttpResponse<T>> {
     return this.http.delete<T>(`${this.baseUrl}/${this.getPath()}/${model.id}`, this.requestOptions)
       .do(item => this.deleteItem(item))
-      .do(this.notify)
+      .do(() => this.notify())
       .catch(this.handleError);
   }
 

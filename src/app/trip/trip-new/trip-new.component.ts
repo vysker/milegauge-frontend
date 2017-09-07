@@ -5,6 +5,7 @@ import { AddressFieldComponent } from '../../shared/address-field/address-field.
 import { Address } from '../../shared/models/address';
 import { AddressService } from '../../shared/address.service';
 import { TripService } from '../../shared/trip.service';
+import { MockTripService } from '../../shared/mock/mock-trip.service';
 
 @Component({
   selector: 'mg-trip-new',
@@ -16,7 +17,8 @@ export class TripNewComponent implements OnInit {
   addresses: Address[] = [];
 
   constructor(
-    private tripService: TripService,
+    // private tripService: TripService,
+    private tripService: MockTripService,
     private addressService: AddressService) { }
 
   ngOnInit() {
