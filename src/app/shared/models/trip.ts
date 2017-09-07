@@ -1,8 +1,8 @@
 import { Address } from './address';
 import { TripType } from './trip-type';
+import { Model } from '../model';
 
-export class Trip {
-  id: number;
+export class Trip extends Model {
   date: Date;
   mileage: number;
   from: Address;
@@ -14,7 +14,8 @@ export class Trip {
   finished: boolean;
 
   constructor() {
-    this.id = -1;
+    super();
+
     this.date = new Date();
     this.mileage = 0;
     this.from = new Address();

@@ -17,13 +17,7 @@ export class TripHistoryComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    // this.tripService.index().subscribe((trips) => console.log('hoi', trips));
-
-    // this.tripService.trips$
-    //   .do((trips) => this.trips = trips)
-    //   .subscribe();
-
-    this.tripService.trips$
+    this.tripService.items$
       .do(trips => this.trips = trips)
       .subscribe();
   }

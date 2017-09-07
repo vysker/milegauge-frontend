@@ -12,6 +12,7 @@ import { AddressService } from './shared/address.service';
 import { TripService } from './shared/trip.service';
 import { TabBarComponent } from './tab-bar/tab-bar.component';
 import { TripHistoryComponent } from './trip/trip-history/trip-history.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { TripHistoryComponent } from './trip/trip-history/trip-history.component
     BrowserModule,
     FormsModule,
     CommonModule,
+    HttpClientModule,
     AppRoutingModule
   ],
   providers: [TripService, AddressService],
