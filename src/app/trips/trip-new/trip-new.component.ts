@@ -44,21 +44,28 @@ export class TripNewComponent implements OnInit {
       if (this.addresses.length > 1) {
         this.trip.to = this.addresses[1];
       }
+
+      this.form.patchValue({
+        from: this.trip.from,
+        to: this.trip.to
+      });
     }
   }
 
   buildForm() {
     this.form = this.formBuilder.group({
-      date:       [this.trip.date, Validators.required],
-      mileage:    [this.trip.mileage, Validators.required],
-      from:       [this.trip.from, Validators.required],
-      to:         [this.trip.to, Validators.required],
-      distance:   [this.trip.distance, Validators.required],
-      detour:     [this.trip.detour, Validators.required],
-      type:       [this.trip.type, Validators.required],
-      inProgress: [this.trip.inProgress, Validators.required],
-      finished:   [this.trip.finished, Validators.required]
+      date:       [null, Validators.required],
+      mileage:    [null, Validators.required],
+      from:       [null, Validators.required],
+      to:         [null, Validators.required],
+      distance:   [null, Validators.required],
+      detour:     [null, Validators.required],
+      type:       [null, Validators.required],
+      inProgress: [null, Validators.required],
+      finished:   [null, Validators.required]
     });
+
+    this.form.patchValue(this.trip);
   }
 
   start() {
