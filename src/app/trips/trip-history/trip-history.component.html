@@ -10,13 +10,15 @@
     </tr>
   </table>
 
-  <div class="meta">
+  <div class="meta clearfix">
     <div>
       <span>{{ trip.date | date: 'yyyy-MM-dd' }}</span>
     </div>
+    <div>|</div>
     <div>
       <span>{{ trip.mileage }} &#10097; {{ trip.mileage + trip.distance + trip.detour }}</span>
     </div>
+    <div>|</div>
     <div>
       <span>{{ TripType[trip.type] }}</span>
     </div>

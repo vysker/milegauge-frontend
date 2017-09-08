@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { MockService } from './mock.service';
-import { Trip } from '../models/trip';
+import { Trip } from '../trip';
+import { MockService } from '../../shared/mock.service';
 import MOCK_TRIPS from './mock-trips';
 
 @Injectable()

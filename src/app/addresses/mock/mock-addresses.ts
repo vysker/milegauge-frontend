@@ -1,4 +1,4 @@
-import { Address } from '../models/address';
+import { Address } from '../address';
 
 const MOCK_ADDRESSES: Address[] = [];
 

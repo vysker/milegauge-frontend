@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output } from '@angular/core';
-import { TripType } from '../models/trip-type';
+import { TripType } from '../trip-type';
 
 @Component({
   selector: 'mg-trip-type-field',

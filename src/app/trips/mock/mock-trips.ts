@@ -1,5 +1,5 @@
-import { Trip } from '../models/trip';
-import MOCK_ADDRESSES from './mock-addresses';
+import { Trip } from '../trip';
+import MOCK_ADDRESSES from '../../addresses/mock/mock-addresses';
 
 const MOCK_TRIPS: Trip[] = [];
 

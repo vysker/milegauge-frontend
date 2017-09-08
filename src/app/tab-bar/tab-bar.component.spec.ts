@@ -7,7 +7,10 @@ describe('TabBarComponent', () => {
   let component: TabBarComponent;
   let fixture: ComponentFixture<TabBarComponent>;
   const mockRouter = {
-    navigate: jasmine.createSpy('navigate')
+    navigate: jasmine.createSpy('navigate'),
+    events: {
+      subscribe: jasmine.createSpy('navigate')
+    }
   };
 
   beforeEach(async(() => {

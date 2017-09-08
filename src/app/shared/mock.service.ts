@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-
-import { AbstractService } from '../abstract.service';
-import { Model } from '../model';
-import { Observable } from 'rxjs/Rx';
 import { HttpResponse, HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs/Rx';
+
+import { AbstractService } from './abstract.service';
+import { Model } from '../shared/model';
 
 @Injectable()
 export class MockService<T extends Model> extends AbstractService<T> {

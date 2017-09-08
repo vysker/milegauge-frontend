@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 import { AppComponent } from './app.component';
-import { TripNewComponent } from './trip/trip-new/trip-new.component';
-import { AddressFieldComponent } from './shared/address-field/address-field.component';
+import { TripNewComponent } from './trips/trip-new/trip-new.component';
+import { AddressFieldComponent } from './addresses/address-field/address-field.component';
 import { AppRoutingModule } from './app-routing.module';
-import { TripTypeFieldComponent } from './shared/trip-type-field/trip-type-field.component';
-import { AddressService } from './shared/address.service';
-import { TripService } from './shared/trip.service';
+import { TripTypeFieldComponent } from './trips/trip-type-field/trip-type-field.component';
+import { AddressService } from './addresses/address.service';
+import { TripService } from './trips/trip.service';
 import { TabBarComponent } from './tab-bar/tab-bar.component';
-import { TripHistoryComponent } from './trip/trip-history/trip-history.component';
+import { TripHistoryComponent } from './trips/trip-history/trip-history.component';
 import { HttpClientModule } from '@angular/common/http';
-import { MockTripService } from './shared/mock/mock-trip.service';
-import { TripServiceProvider } from './shared/trip.service.provider';
+import { MockTripService } from './trips/mock/mock-trip.service';
+import { TripServiceProvider } from './trips/trip.service.provider';
 
 @NgModule({
   declarations: [

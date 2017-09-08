@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output } from '@angular/core';
 import { NgModel } from '@angular/forms';
-import { Address } from '../models/address';
+
+import { Address } from '../address';
 
 @Component({
   selector: 'mg-address-field',

@@ -1,6 +1,6 @@
-import { Address } from './address';
+import { Address } from '../addresses/address';
 import { TripType } from './trip-type';
-import { Model } from '../model';
+import { Model } from '../shared/model';
 
 export class Trip extends Model {
   date: Date;
