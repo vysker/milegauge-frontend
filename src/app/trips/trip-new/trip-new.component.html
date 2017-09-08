@@ -1,31 +1,38 @@
-<div class="form-group">
-  <div class="form-column ph w50 date">
-    <label for="trip-date">Datum & tijd</label>
-    <input id="trip-date" type="date" [ngModel]="trip.date | date: 'yyyy-MM-dd'" (ngModelChange)="setTripDate($event)" />
+<form [formGroup]="form" novalidate>
+  <div class="form-group">
+    <div class="form-column ph w50 date">
+      <label for="trip-date">Datum & tijd
+        <mg-date-field class="form-control" formControlName="date"></mg-date-field>
+      </label>
+    </div>
+
+    <div class="form-column ph w50 mileage">
+      <label for="trip-mileage">Kilometerstand
+        <input class="form-control" type="number" formControlName="mileage" />
+      </label>
+    </div>
   </div>
 
-  <div class="form-column ph w50 mileage">
-    <label for="trip-mileage">Kilometerstand</label>
-    <input id="trip-mileage" type="number" [(ngModel)]="trip.mileage" />
+  <div class="form-row from">
+    <label for="trip-from">Vertrekpunt
+      <mg-address-field class="form-control" formControlName="from" [addresses]="addresses"></mg-address-field>
+    </label>
   </div>
-</div>
 
-<div class="form-row from">
-  <label for="trip-from">Vertrekpunt</label>
-  <mg-address-field id="trip-from" [(address)]="trip.from" [addresses]="addresses"></mg-address-field>
-</div>
+  <div class="form-row to">
+    <label for="trip-to">Bestemming
+      <mg-address-field class="form-control" formControlName="to" [addresses]="addresses"></mg-address-field>
+    </label>
+  </div>
 
-<div class="form-row to">
-  <label for="trip-to">Bestemming</label>
-  <mg-address-field id="trip-to" [(address)]="trip.to" [addresses]="addresses"></mg-address-field>
-</div>
+  <div class="form-row type">
+    <label for="trip-type">Type
+      <mg-trip-type-field class="form-control" formControlName="type"></mg-trip-type-field>
+    </label>
+  </div>
 
-<div class="form-row type">
-  <label for="trip-type">Type</label>
-  <mg-trip-type-field id="trip-type" [(tripType)]="trip.type"></mg-trip-type-field>
-</div>
-
-<div class="form-row">
-  <button class="primary trip start" *ngIf="!trip.inProgress" (click)="start()">Start</button>
-  <button class="primary trip stop" *ngIf="trip.inProgress" (click)="stop()">Stop</button>
-</div>
+  <div class="form-row">
+    <button class="primary trip start" *ngIf="!trip.inProgress" (click)="start()">Start</button>
+    <button class="primary trip stop" *ngIf="trip.inProgress" (click)="stop()">Stop</button>
+  </div>
+</form>

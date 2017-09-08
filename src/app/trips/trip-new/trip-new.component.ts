@@ -1,6 +1,8 @@
 import { Component, OnInit, Inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Trip } from '../trip';
+import { DateFieldComponent } from '../../shared/date-field/date-field.component';
 import { TripTypeFieldComponent } from '../trip-type-field/trip-type-field.component';
 import { AddressFieldComponent } from '../../addresses/address-field/address-field.component';
 import { Address } from '../../addresses/address';
@@ -16,10 +18,15 @@ import { TripServiceToken } from '../trip.service.provider';
 export class TripNewComponent implements OnInit {
   trip: Trip = new Trip();
   addresses: Address[] = [];
+  form: FormGroup;
 
   constructor(
     @Inject(TripServiceToken) private tripService: TripService,
-    private addressService: AddressService) { }
+    private addressService: AddressService,
+    private formBuilder: FormBuilder
+  ) {
+    this.buildForm();
+  }
 
   ngOnInit() {
     this.addressService.index()
@@ -38,6 +45,20 @@ export class TripNewComponent implements OnInit {
         this.trip.to = this.addresses[1];
       }
     }
+  }
+
+  buildForm() {
+    this.form = this.formBuilder.group({
+      date:       [this.trip.date, Validators.required],
+      mileage:    [this.trip.mileage, Validators.required],
+      from:       [this.trip.from, Validators.required],
+      to:         [this.trip.to, Validators.required],
+      distance:   [this.trip.distance, Validators.required],
+      detour:     [this.trip.detour, Validators.required],
+      type:       [this.trip.type, Validators.required],
+      inProgress: [this.trip.inProgress, Validators.required],
+      finished:   [this.trip.finished, Validators.required]
+    });
   }
 
   start() {

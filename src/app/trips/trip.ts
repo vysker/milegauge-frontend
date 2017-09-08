@@ -26,4 +26,19 @@ export class Trip extends Model {
     this.inProgress = false;
     this.finished = false;
   }
+
+  clone(): Trip {
+    const _trip = new Trip();
+    _trip.date = this.date;
+    _trip.mileage = this.mileage;
+    _trip.from = this.from;
+    _trip.to = this.to;
+    _trip.distance = this.distance;
+    _trip.detour = this.detour;
+    _trip.type = this.type;
+    _trip.inProgress = this.inProgress;
+    _trip.finished = this.finished;
+
+    return _trip;
+  }
 }

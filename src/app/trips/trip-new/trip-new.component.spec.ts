@@ -6,12 +6,13 @@ import { By } from '@angular/platform-browser';
 import { TripNewComponent } from './trip-new.component';
 import { Trip } from '../trip';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { AddressFieldComponent } from '../../addresses/address-field/address-field.component';
 import { TripTypeFieldComponent } from '../trip-type-field/trip-type-field.component';
 import { AddressService } from '../../addresses/address.service';
 import { TripService } from '../trip.service';
 import { TripServiceProvider } from '../trip.service.provider';
+import { DateFieldComponent } from '../../shared/date-field/date-field.component';
 
 describe('TripNewComponent', () => {
   let component: TripNewComponent;
@@ -21,8 +22,8 @@ describe('TripNewComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      imports: [ FormsModule, HttpClientModule ],
-      declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent ],
+      imports: [ ReactiveFormsModule, FormsModule, HttpClientModule ],
+      declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent, DateFieldComponent ],
       providers: [ TripServiceProvider, AddressService ]
     })
     .compileComponents();
@@ -33,7 +34,7 @@ describe('TripNewComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
 
-    de = fixture.debugElement.query(By.css('#trip-date'));
+    de = fixture.debugElement.query(By.css('[formControlName="date"]'));
     el = de.nativeElement;
   });
 
@@ -41,9 +42,9 @@ describe('TripNewComponent', () => {
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      const tripDate = fixture.componentInstance.trip.date.toLocaleDateString();
-      const tripInputDate = new Date(el.value).toLocaleDateString();
-      expect(tripInputDate).toBe(tripDate);
+      const tripDate = component.trip.date.toLocaleDateString();
+      const tripInputDate = component.form.get('date').value.toLocaleDateString();
+      expect(tripInputDate).toEqual(tripDate);
     });
   });
 
@@ -51,8 +52,8 @@ describe('TripNewComponent', () => {
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      const tripDate = fixture.componentInstance.trip.date.toLocaleDateString();
-      expect(tripDate).toBe(new Date().toLocaleDateString());
+      const tripDate = component.trip.date.toLocaleDateString();
+      expect(tripDate).toEqual(new Date().toLocaleDateString());
     });
   });
 

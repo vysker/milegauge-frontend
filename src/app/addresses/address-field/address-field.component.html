@@ -1,9 +1,9 @@
 <div class="form-group">
-  <input type="text" class="street w33 inline" [(ngModel)]="address.street" placeholder="Straat"
-  /><input type="text" class="number w33 inline" [(ngModel)]="address.number" placeholder="Huisnummer"
-  /><input type="text" class="city w33 inline" [(ngModel)]="address.city" placeholder="Plaats" />
+  <input type="text" class="street w33 inline" [ngModel]="address.street" (ngModelChange)="resetId()" placeholder="Straat"
+  /><input type="text" class="number w33 inline" [ngModel]="address.number" (ngModelChange)="resetId()" placeholder="Huisnummer"
+  /><input type="text" class="city w33 inline" [ngModel]="address.city" (ngModelChange)="resetId()" placeholder="Plaats" />
 
-  <select *ngIf="addresses && addresses.length > 0" (change)="select($event.target.value)">
+  <select *ngIf="addresses && addresses.length > 0" (change)="setValue($event.target.value)">
     <option *ngFor="let address of addresses" [value]="address.id">
       {{ address.street }} {{ address.number }}, {{ address.city }}
     </option>

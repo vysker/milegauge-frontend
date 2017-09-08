@@ -62,7 +62,7 @@ describe('TripTypeFieldComponent', () => {
   it('should select a value on click', () => {
     fixture.detectChanges();
     component.tripType = TripType.Business;
-    component.select(TripType.Private);
+    component.setValue(TripType.Private);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
@@ -73,7 +73,7 @@ describe('TripTypeFieldComponent', () => {
   it('button should activate on select', () => {
     fixture.detectChanges();
     component.tripType = TripType.Business;
-    component.select(TripType.Private);
+    component.setValue(TripType.Private);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
@@ -84,7 +84,7 @@ describe('TripTypeFieldComponent', () => {
   it('other button should deactivate on select', () => {
     fixture.detectChanges();
     component.tripType = TripType.Business;
-    component.select(TripType.Private);
+    component.setValue(TripType.Private);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {

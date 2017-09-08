@@ -54,23 +54,23 @@ describe('AddressFieldComponent', () => {
   //   expect(inputCity.value).toBe(component.addresses[0].city);
   // });
 
-  it('select() should copy selected address to the "address" property', () => {
+  it('setValue() should copy selected address to the "address" property', () => {
     fixture.detectChanges();
-    component.select(component.addresses[1].id);
+    component.setValue(component.addresses[1].id);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      expect(component.address).toBe(component.addresses[1]);
+      expect(component.address).toEqual(component.addresses[1]);
     });
   });
 
-  it('select() should copy address to input fields', () => {
+  it('setValue() should copy address to input fields', () => {
     fixture.detectChanges();
-    component.select(component.addresses[1].id);
+    component.setValue(component.addresses[1].id);
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      expect(inputStreet.value).toBe(component.addresses[1].street);
+      expect(inputStreet.value).toEqual(component.addresses[1].street);
     });
   });
 
@@ -81,7 +81,7 @@ describe('AddressFieldComponent', () => {
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      expect(component.address).toBe(component.addresses[1]);
+      expect(component.address).toEqual(component.addresses[1]);
     });
   });
 });

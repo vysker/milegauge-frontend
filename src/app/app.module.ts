@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 import { AppComponent } from './app.component';
@@ -15,6 +15,7 @@ import { TripHistoryComponent } from './trips/trip-history/trip-history.componen
 import { HttpClientModule } from '@angular/common/http';
 import { MockTripService } from './trips/mock/mock-trip.service';
 import { TripServiceProvider } from './trips/trip.service.provider';
+import { DateFieldComponent } from './shared/date-field/date-field.component';
 
 @NgModule({
   declarations: [
@@ -22,12 +23,14 @@ import { TripServiceProvider } from './trips/trip.service.provider';
     TripNewComponent,
     AddressFieldComponent,
     TripTypeFieldComponent,
+    DateFieldComponent,
     TabBarComponent,
     TripHistoryComponent
   ],
   imports: [
     BrowserModule,
     FormsModule,
+    ReactiveFormsModule,
     CommonModule,
     HttpClientModule,
     AppRoutingModule
