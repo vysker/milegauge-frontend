@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { Trip } from '../../shared/models/trip';
 import { TripTypeFieldComponent } from '../../shared/trip-type-field/trip-type-field.component';
 import { AddressFieldComponent } from '../../shared/address-field/address-field.component';
@@ -6,6 +6,7 @@ import { Address } from '../../shared/models/address';
 import { AddressService } from '../../shared/address.service';
 import { TripService } from '../../shared/trip.service';
 import { MockTripService } from '../../shared/mock/mock-trip.service';
+import { TripServiceToken } from '../../shared/trip.service.provider';
 
 @Component({
   selector: 'mg-trip-new',
@@ -17,8 +18,7 @@ export class TripNewComponent implements OnInit {
   addresses: Address[] = [];
 
   constructor(
-    // private tripService: TripService,
-    private tripService: MockTripService,
+    @Inject(TripServiceToken) private tripService: TripService,
     private addressService: AddressService) { }
 
   ngOnInit() {

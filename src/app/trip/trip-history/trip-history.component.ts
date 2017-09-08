@@ -1,10 +1,11 @@
-import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, Inject } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
 
 import { TripService } from '../../shared/trip.service';
 import { Trip } from '../../shared/models/trip';
 import { TripType } from '../../shared/models/trip-type';
 import { MockTripService } from '../../shared/mock/mock-trip.service';
+import { TripServiceToken } from '../../shared/trip.service.provider';
 
 @Component({
   selector: 'mg-trip-history',
@@ -18,14 +19,12 @@ export class TripHistoryComponent implements OnInit, OnDestroy {
   tripSubscription: Subscription;
 
   constructor(
-    // private tripService: TripService
-    private tripService: MockTripService
+    @Inject(TripServiceToken) private tripService: TripService
   ) { }
 
   ngOnInit() {
     this.tripService.init();
     this.tripSubscription = this.tripService.items$
-      .do(trips => console.log(trips))
       .subscribe(trips => this.trips = trips);
   }
 
