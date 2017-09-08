@@ -1,10 +1,10 @@
+import { DebugElement } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AddressFieldComponent } from './address-field.component';
-import { FormsModule } from '@angular/forms';
 import MOCK_ADDRESSES from '../mock/mock-addresses';
-import { DebugElement } from '@angular/core';
-import { By } from '@angular/platform-browser';
 
 describe('AddressFieldComponent', () => {
   let component: AddressFieldComponent;

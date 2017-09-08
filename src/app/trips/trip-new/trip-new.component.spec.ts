@@ -1,15 +1,17 @@
 import { DebugElement } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { TripNewComponent } from './trip-new.component';
-import { Trip } from '../../shared/models/trip';
+import { Trip } from '../trip';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AddressFieldComponent } from '../../shared/address-field/address-field.component';
-import { TripTypeFieldComponent } from '../../shared/trip-type-field/trip-type-field.component';
-import { AddressService } from '../../shared/address.service';
-import { TripService } from '../../shared/trip.service';
+import { AddressFieldComponent } from '../../addresses/address-field/address-field.component';
+import { TripTypeFieldComponent } from '../trip-type-field/trip-type-field.component';
+import { AddressService } from '../../addresses/address.service';
+import { TripService } from '../trip.service';
+import { TripServiceProvider } from '../trip.service.provider';
 
 describe('TripNewComponent', () => {
   let component: TripNewComponent;
@@ -19,9 +21,9 @@ describe('TripNewComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      imports: [ FormsModule ],
+      imports: [ FormsModule, HttpClientModule ],
       declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent ],
-      providers: [ TripService, AddressService ]
+      providers: [ TripServiceProvider, AddressService ]
     })
     .compileComponents();
   }));

@@ -1,9 +1,13 @@
 import { DebugElement } from '@angular/core';
+import { APP_BASE_HREF } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { By } from '@angular/platform-browser';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TripHistoryComponent } from './trip-history.component';
-import { TripService } from '../../shared/trip.service';
+import { TripService } from '../trip.service';
+import { AppModule } from '../../app.module';
+import { TripServiceProvider } from '../trip.service.provider';
 
 describe('TripHistoryComponent', () => {
   let component: TripHistoryComponent;
@@ -13,8 +17,12 @@ describe('TripHistoryComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
+      imports: [ HttpClientModule ],
       declarations: [ TripHistoryComponent ],
-      providers: [ TripService ]
+      providers: [
+        TripServiceProvider,
+        { provide: APP_BASE_HREF, useValue: '/' }
+      ]
     })
     .compileComponents();
   }));

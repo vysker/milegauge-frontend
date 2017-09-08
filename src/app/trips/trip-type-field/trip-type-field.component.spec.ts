@@ -3,8 +3,8 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { TripTypeFieldComponent } from './trip-type-field.component';
-import { TripType } from '../models/trip-type';
-import { Trip } from '../models/trip';
+import { TripType } from '../trip-type';
+import { Trip } from '../trip';
 
 describe('TripTypeFieldComponent', () => {
   let component: TripTypeFieldComponent;

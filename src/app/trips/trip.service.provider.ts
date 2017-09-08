@@ -8,7 +8,7 @@ import { MockService } from '../shared/mock.service';
 import { TripService } from './trip.service';
 import { MockTripService } from './mock/mock-trip.service';
 
-const serviceFactory = (http: HttpClient): AbstractService<Trip> => {
+export const serviceFactory = (http: HttpClient): AbstractService<Trip> => {
   let provided: AbstractService<Trip>;
   if (environment.production) {
     provided = new TripService(http);
