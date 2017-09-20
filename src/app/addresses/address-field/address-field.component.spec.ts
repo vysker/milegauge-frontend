@@ -5,20 +5,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AddressFieldComponent } from './address-field.component';
 import MOCK_ADDRESSES from '../mock/mock-addresses';
+import { GoogleMapsApiService } from '../../google/maps/google-maps-api.service';
+import { GoogleMapsApiLoaderService } from '../../google/maps/google-maps-api-loader.service';
 
 describe('AddressFieldComponent', () => {
   let component: AddressFieldComponent;
   let fixture: ComponentFixture<AddressFieldComponent>;
   let de: DebugElement;
-  let inputStreet;
-  let inputNumber;
-  let inputCity;
+  let inputAddress;
   let selectEl;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       imports: [ FormsModule ],
-      declarations: [ AddressFieldComponent ]
+      declarations: [ AddressFieldComponent ],
+      providers: [ GoogleMapsApiService, GoogleMapsApiLoaderService ]
     })
     .compileComponents();
   }));
@@ -30,12 +31,8 @@ describe('AddressFieldComponent', () => {
     component.addresses = MOCK_ADDRESSES;
     fixture.detectChanges();
 
-    de = fixture.debugElement.query(By.css('input.street'));
-    inputStreet = de.nativeElement;
-    de = fixture.debugElement.query(By.css('input.number'));
-    inputNumber = de.nativeElement;
-    de = fixture.debugElement.query(By.css('input.city'));
-    inputCity = de.nativeElement;
+    de = fixture.debugElement.query(By.css('input.address'));
+    inputAddress = de.nativeElement;
     de = fixture.debugElement.query(By.css('select'));
     selectEl = de.nativeElement;
   });
@@ -70,7 +67,7 @@ describe('AddressFieldComponent', () => {
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      expect(inputStreet.value).toEqual(component.addresses[1].street);
+      expect(inputAddress.value).toEqual(component.addresses[1].fullName);
     });
   });
 

@@ -1,7 +1,11 @@
 <div class="form-group">
-  <input type="text" class="street w33 inline" [ngModel]="address.street" (ngModelChange)="resetId()" placeholder="Straat"
-  /><input type="text" class="number w33 inline" [ngModel]="address.number" (ngModelChange)="resetId()" placeholder="Huisnummer"
-  /><input type="text" class="city w33 inline" [ngModel]="address.city" (ngModelChange)="resetId()" placeholder="Plaats" />
+  <div>
+    <input type="text" class="address" [ngModel]="addressText" #address />
+
+    <div *ngIf="!validAddress">
+      Adres is onjuist. Vereist op zijn minst straatnaam en stad.
+    </div>
+  </div>
 
   <select *ngIf="addresses && addresses.length > 0" (change)="setValue($event.target.value)">
     <option *ngFor="let address of addresses" [value]="address.id">
