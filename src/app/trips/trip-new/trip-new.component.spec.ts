@@ -13,6 +13,8 @@ import { AddressService } from '../../addresses/address.service';
 import { TripService } from '../trip.service';
 import { TripServiceProvider } from '../trip.service.provider';
 import { DateFieldComponent } from '../../shared/date-field/date-field.component';
+import { GoogleMapsApiService } from '../../google/maps/google-maps-api.service';
+import { GoogleMapsApiLoaderService } from '../../google/maps/google-maps-api-loader.service';
 
 describe('TripNewComponent', () => {
   let component: TripNewComponent;
@@ -24,7 +26,7 @@ describe('TripNewComponent', () => {
     TestBed.configureTestingModule({
       imports: [ ReactiveFormsModule, FormsModule, HttpClientModule ],
       declarations: [ TripNewComponent, AddressFieldComponent, TripTypeFieldComponent, DateFieldComponent ],
-      providers: [ TripServiceProvider, AddressService ]
+      providers: [ TripServiceProvider, AddressService, GoogleMapsApiService, GoogleMapsApiLoaderService ]
     })
     .compileComponents();
   }));
