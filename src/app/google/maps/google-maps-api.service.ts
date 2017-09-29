@@ -5,6 +5,10 @@ import { ReplaySubject } from 'rxjs/ReplaySubject';
 import { GoogleMapsApiLoaderService } from './google-maps-api-loader.service';
 import { Address } from '../../addresses/address';
 
+import {} from '@types/googlemaps';
+
+// https://developers.google.com/maps/documentation/javascript/examples/places-autocomplete-addressform
+
 @Injectable()
 export class GoogleMapsApiService {
   private static readonly pacContainerClassName: string = 'pac-container';
